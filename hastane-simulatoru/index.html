@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hastane Simülatörü</title><meta name="description" content="Kendi hastaneni kur ve yönet. Build and run your own hospital."><link rel="icon" href="ikon.png"><link rel="apple-touch-icon" href="ikon.png">
+<style>
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(rubik-tr.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(rubik.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+:root{--teal:#1f7f78;--am:#f3b740;--ink:#14323a;--soft:#50686e;--zem:#eef4f3;--kart:#fff;--ciz:#d5e2e0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--teal:#5cc4ba;--ink:#e6f0ee;--soft:#a5bbbd;--zem:#10262c;--kart:#17343b;--ciz:#28505a;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--zem);color:var(--ink);font:400 17px/1.6 Rubik,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-weight:700;line-height:1.2;text-wrap:balance}a{color:var(--teal);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--am);outline-offset:3px;border-radius:6px}
+.ic{max-width:680px;margin:0 auto;padding:0 20px}
+.dil{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;display:flex;gap:4px;background:#14323a;border-radius:12px;padding:4px}
+.dil button{font:700 14px/1 Rubik,sans-serif;color:#e6f0ee;background:none;border:0;border-radius:9px;min-width:44px;height:36px;cursor:pointer}.dil button[aria-pressed=true]{background:var(--am);color:#3a2600}
+header{background:linear-gradient(#ffb02e,#ffdf8c);color:#3a2600}header .ic{display:flex;align-items:center;gap:18px;padding-top:max(66px,calc(env(safe-area-inset-top) + 58px));padding-bottom:24px}header img{width:88px;height:88px;border-radius:20px;border:3px solid #fff;display:block;flex:none}header a{color:inherit;text-decoration:none}header strong{display:block;font-size:clamp(22px,6.4vw,32px);line-height:1.15;font-weight:700}header span.k{font-weight:500}
+html[lang=tr] [data-l=en],html[lang=en] [data-l=tr]{display:none}
+footer{border-top:1px solid var(--ciz);padding:22px 0 40px;color:var(--soft);font-size:15px}footer p{margin:0 0 6px}
+.soz{padding-top:30px}.soz h1{font-size:clamp(27px,7.4vw,40px);margin:0 0 12px}.soz p{margin:0 0 12px}.yakin{font-weight:700;color:var(--teal)}
+.ekran{display:flex;gap:14px;overflow-x:auto;padding:14px max(20px,calc(50vw - 320px)) 26px;scroll-snap-type:x proximity}.ekran img{width:min(58vw,232px);height:auto;border-radius:22px;border:1px solid var(--ciz);scroll-snap-align:center;flex:none}
+.yardim{padding-bottom:34px}.yardim h2{font-size:25px;margin:10px 0 4px}.yardim h3{font-size:18px;margin:22px 0 4px}.yardim p{margin:0}
+</style>
+<script data-tr="Hastane Simülatörü" data-en="Hastane Simülatörü">(function(){var k='hastane-dil',l=null;try{l=localStorage.getItem(k)}catch(e){}if(!l)l=/^tr/i.test(navigator.language||'tr')?'tr':'en';
+var ad={tr:document.currentScript.dataset.tr,en:document.currentScript.dataset.en};
+function sec(x,yaz){document.documentElement.lang=x;document.title=ad[x];if(yaz)try{localStorage.setItem(k,x)}catch(e){}document.querySelectorAll('.dil button').forEach(function(b){b.setAttribute('aria-pressed',b.value===x)})}
+document.documentElement.lang=l;document.addEventListener('DOMContentLoaded',function(){sec(l);document.querySelector('.dil').addEventListener('click',function(e){var b=e.target.closest('button');if(b)sec(b.value,true)})})})()</script>
+</head><body>
+<header><div class="ic"><a href="index.html"><img src="ikon.png" width="360" height="360" alt=""></a><a href="index.html"><strong>Hastane Simülatörü</strong><span class="k"><span data-l="tr">Kendi hastaneni yönet</span><span data-l="en">Run your own hospital</span></span></a></div></header>
+<div class="dil" role="group" aria-label="Dil / Language"><button value="tr" aria-pressed="true">TR</button><button value="en" aria-pressed="false">EN</button></div>
+<main>
+<div class="ic soz">
+<div data-l="tr"><h1>Küçük bir poliklinikle başla, büyük hastaneyi kur</h1><p>Hastanene isim ver, bölümlerini aç, ekibini seç. Malzemeyi ihaleyle al, denetime hazırlan, ambulansı yola çıkar. Hastalar ve çalışanlar memnun kaldıkça hastanen büyür.</p><p class="yakin">Yakında App Store'da.</p></div>
+<div data-l="en"><h1>Start with a small clinic, build a big hospital</h1><p>Name your hospital, open its units and choose your team. Buy supplies by tender, prepare for inspections and send out the ambulance. The happier your patients and staff are, the more your hospital grows.</p><p class="yakin">Coming soon to the App Store. The game is in Turkish.</p></div>
+</div>
+<div class="ekran" tabindex="0" role="region" aria-label="Oyundan ekranlar, screens from the game"><img src="oyun.webp" width="590" height="1279" alt="Hastanenin üstten görünüşü: bölümler, hastalar ve ambulanslar" loading="lazy"><img src="idare.webp" width="590" height="1279" alt="İdari birimler sayfası" loading="lazy"><img src="gun.webp" width="590" height="1279" alt="Gün sonu sayfası: memnuniyet ve bütçe" loading="lazy"></div>
+<div class="ic yardim" id="destek">
+<div data-l="tr"><h2>Yardım</h2>
+<h3>Yeni telefona geçtim, hastanem gelir mi?</h3><p>Gelir. İki telefonda da aynı Apple hesabı ve iCloud açık olmalı. Oyunu yükleyip aç, kaldığın günden devam edersin. Kayıt birkaç saniye sonra gelirse oyun sana sorar.</p>
+<h3>Bölüm açılırken neden bekliyorum?</h3><p>Ustalar çalışıyor. Birinci yıldız 2, ikinci yıldız 10, üçüncü yıldız 20 dakika sürer. Oyunu kapatsan da süre işler. Beklemek istemezsen kısa bir video izleyebilirsin.</p>
+<h3>Kasam eksiye düştü, ne yapabilirim?</h3><p>Karşılıksız destek bir kez gelir. Sonra üç yol var: bankadan kredi, araç ya da donanım satışı, toparlanma planı. Hangisini seçersen seç oyun bitmez.</p>
+<h3>Video izledim ama karşılığı gelmedi</h3><p>Video sonuna kadar izlenince karşılığı verilir. Yine de gelmediyse kaçıncı günde olduğunu yazıp bize haber ver.</p>
+<h3>Bir sorun buldum ya da önerim var</h3><p><a href="mailto:sarierdevelop@gmail.com?subject=Hastane%20Sim%C3%BClat%C3%B6r%C3%BC">sarierdevelop@gmail.com</a> adresine yaz. iPhone modelini ve oyundaki gün sayısını eklersen daha çabuk buluruz.</p>
+<h3>Oyundaki bilgiler gerçek mi?</h3><p>Hayır, bu bir oyun. Hastalar, firmalar ve kurallar hayal ürünüdür, tıbbi bilgi ya da öneri içermez.</p></div>
+<div data-l="en"><h2>Help</h2>
+<h3>I have a new phone. Will I keep my hospital?</h3><p>Yes. Both phones need the same Apple Account with iCloud turned on. Install and open the game, and you continue from the same day. If the save arrives a few seconds late, the game asks you.</p>
+<h3>Why do I wait when I open a unit?</h3><p>The builders are at work. The first star takes 2 minutes, the second 10 and the third 20. Time keeps running when the game is closed. If you would rather not wait, you can watch a short video.</p>
+<h3>My budget went below zero. What can I do?</h3><p>Free support comes only once. After that you have three ways out: a bank loan, selling a vehicle or equipment, or a recovery plan. Whichever you choose, the game goes on.</p>
+<h3>I watched a video but got nothing</h3><p>You receive it when the video is watched to the end. If it still did not arrive, write to us with the day you are on.</p>
+<h3>I found a problem or have an idea</h3><p>Write to <a href="mailto:sarierdevelop@gmail.com?subject=Hastane%20Sim%C3%BClat%C3%B6r%C3%BC">sarierdevelop@gmail.com</a>. Your iPhone model and the day number in the game help us find it faster.</p>
+<h3>Is the information in the game real?</h3><p>No, this is a game. Patients, companies and rules are fictional, and nothing in it is medical information or advice.</p></div>
+</div>
+</main>
+<footer><div class="ic"><p><a href="../">Sarier Studio</a>, <a href="mailto:sarierdevelop@gmail.com">sarierdevelop@gmail.com</a></p><p><span data-l="tr"><a href="gizlilik.html">Gizlilik politikası</a></span><span data-l="en"><a href="gizlilik.html">Privacy policy</a></span>, <a href="yazi-lisans.txt">Rubik (OFL 1.1)</a></p></div></footer>
+</body></html>
